@@ -39,4 +39,20 @@ ero = datediff('2023-03-17', '1995-11-04')
 print(ero)
 ```
 
+## Kellonajan vertailu.
+
+```python
+# Funktio, joka laskee kahden kellonajan välisen eron tunteina
+def timediff(t1, t2):
+    t1 = datetime.datetime.strptime(t1, "%H:%M:%S")
+    t2 = datetime.datetime.strptime(t2, "%H:%M:%S")
+    seconds = ((t2 - t1).seconds) # Vain sekunnit ja mikrosekunnin on tuettu timedeltassa
+    hours = seconds / 3600
+    return hours
+
+aikaero = timediff('10:00:00', '14:30:00')
+print(aikaero)
+```
+
 Päivämäärien muotoiluissa ja käsittelyssä käytettävät muotoilumerkit [Löytyvät täältä](https://www.w3schools.com/python/python_datetime.asp).
+
