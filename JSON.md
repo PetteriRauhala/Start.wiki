@@ -53,7 +53,7 @@ json.dump(jumppari, file_to_use)  # Muutetaan sanakirja JSON-muotoon ja tallenne
 file_to_use.close() # Suljetaan tiedosto
 ```
 
-## JSON-teidoston lukeminen takaisin sanakirjaksi
+## JSON-tiedoston lukeminen takaisin sanakirjaksi
 
 Perinteisellä tavalla toteutettuna lukuoperaatio on seuraava:
 
