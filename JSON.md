@@ -16,11 +16,21 @@ print(json_jumppari)
 
 ```
 
-JSON-muotoon muuttaminen on perusteltua silloin, kun tiedot halutaan tallentaa tiedostoon. Tiedostoksi tallennettaessa käytetään metodia ```json.dump(data, file)```, jossa toisena parametrina on tiedosto, johon JSON-objekti (data) halutaan tallentaa. Tiedosto on valmisteltava ennen tallennusta kirjoittamista varten. Kirjoittamisen jälkeen tiedosto on muistettava sulkea, jotta sitä voidaan myöhemmin lukea uudelleen. Seuraavassa taulukossa on tiedoston käsittelyyn liittyvät tärkeimmät komennot:
+JSON-muotoon muuttaminen on perusteltua silloin, kun tiedot halutaan tallentaa tiedostoon. Tiedostoksi tallennettaessa käytetään metodia ```json.dump(data, file)```, jossa toisena parametrina on tiedosto, johon JSON-objekti (data) halutaan tallentaa.
+
+Tiedosto on valmisteltava ennen tallennusta kirjoittamista varten. Kirjoittamisen jälkeen tiedosto on muistettava sulkea, jotta sitä voidaan myöhemmin lukea uudelleen. 
+
+Seuraavassa taulukossa on tiedoston käsittelyyn liittyvät tärkeimmät komennot:
 
 | Komento tai parametri | Tarkoitus |
 |---|---|
-open```(file,mode)```| Avaa nimetyn tiedoston (file) haluttuun tilaan (mode) 
-```file.close()``` | sulkee tiedoston file
-```'r'```| Lukumoodi: tiedostoa voi lukea, mutta ei muokata
+open`(file,mode)`| Avaa nimetyn tiedoston (file) haluttuun tilaan (mode) 
+`file.close()` | sulkee tiedoston file
+`'r'` | Lukutila (read): tiedostoa voi lukea, mutta ei muokata
+`'w'` | Kirjoitustila (write): tiedosto ylikirjoitetaan, vanhat tiedot häviävät
+`'a'` | Lisäystila (append): tallennus tapahtuu tiedoston loppuun, vanhat tiedot säilyvät
+`'x'` | Luontitila (create): luo uuden tiedoston, antaa virheen, jos ennestään olemassa
+
+Edellisiin moodeihin voidaan vielä yhdistää `t` tekstimuoto tai `b` -binäärimuoto. Tekstimuoto on oletus.
+
 
