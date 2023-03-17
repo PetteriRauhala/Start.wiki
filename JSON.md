@@ -33,4 +33,44 @@ open`(file,mode)`| Avaa nimetyn tiedoston (file) haluttuun tilaan (mode)
 
 Edellisiin moodeihin voidaan vielä yhdistää `t` tekstimuoto tai `b` -binäärimuoto. Tekstimuoto on oletus.
 
+## Uuden tiedoston luominen
+Perinteistä tapaa noudattaen uusi tiedosto voidaan luoda seuraavasti:
 
+```python
+# Luodaan tiedosto
+file_to_use = open('kuntoilijat.json', 'x')
+file_to_use.close()  # Suljetaan tiedosto operaation jälkeeen
+```
+
+## Sanakirjan tallennus JSON-tiedostoksi
+
+Perinteisellä tavalla toteutettu tallennus näyttää seuraavalta:
+
+```python
+# Kirjoitetaan tiedostoon JSON-objekti
+file_to_use = open('kuntoilijat.json', 'w')
+json.dump(jumppari, file_to_use)  # Muutetaan sanakirja JSON-muotoon ja tallennetaan
+file_to_use.close() # Suljetaan tiedosto
+```
+
+## JSON-teidoston lukeminen takaisin sanakirjaksi
+
+Perinteisellä tavalla toteutettuna lukuoperaatio on seuraava:
+
+```python
+# Luetaan JSON-objekti tiedostosta
+file_to_use = open('kuntoilijat.json', 'r')
+data = json.load(file_to_use) # Luetaan ja muunnetaan alkuperäiseen muotoon
+file_to_use.close() # Suljetaan tiedosto
+print(data)
+```
+
+## Tiedostoon lisääminen with-rakenteen avulla
+
+seuraavassa esimerkissä on käytetty `with` -rakennetta, joka huolehtii automaattisesti tiedoston sulkemisesta ja muistin siistimisestä kirjoitusoperaation jälkeen:
+
+```python
+# Lisätään toinen JSON-objekti tiedoston loppuun
+with open('kuntoilijat.json', 'a') as file_to_use:
+    json.dump(jumppari2, file_to_use)
+``` 
