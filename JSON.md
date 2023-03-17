@@ -102,3 +102,21 @@ with open('kuntoilijat.json', 'r') as file_to_use:
 
 ```
 
+> 💡 : Jos haluaa tehdä JSON-objektilistasta helposti luettavan, voi lisätä sarkauksen dump-komentoon:
+`json.dump(jumppari_lista, file_to_use, intend=4)` jolloin saadaan 4 välilyönnin mittainen sisennys.
+
+```json
+[
+    {
+        "nimi": "Erkki",
+        "Pituus": 171,
+        "Paino": 75.5
+    },
+    {
+        "nimi": "Essi",
+        "Pituus": 165,
+        "Paino": 61.2
+    }
+]
+```
+
